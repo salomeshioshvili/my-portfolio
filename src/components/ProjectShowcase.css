@@ -169,6 +169,14 @@
   animation: nodeReveal 0.8s ease-out forwards;
   opacity: 0;
   z-index: 1;
+  /* Reset native <button> styles so nodes keep the same look */
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
 }
 
 @keyframes nodeReveal {
@@ -297,8 +305,8 @@
 .modal-content {
   background: rgba(10, 10, 20, 0.98);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  width: 900px;
-  height: 550px;
+  width: 640px;
+  height: auto;
   max-width: 90vw;
   max-height: 85vh;
   overflow: hidden;
@@ -310,7 +318,7 @@
     0 0 0 1px rgba(131, 56, 236, 0.2);
   border-radius: 12px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   grid-template-rows: auto 1fr auto;
 }
 
@@ -350,27 +358,8 @@
   transform: rotate(90deg) scale(1.1);
 }
 
-.modal-image {
-  grid-column: 1;
-  grid-row: 1 / -1;
-  height: 100%;
-  overflow: hidden;
-  position: relative;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.modal-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .modal-header {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 1;
   display: flex;
   flex-direction: column;
@@ -399,7 +388,7 @@
 }
 
 .modal-info {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 2;
   padding: 1.5rem 2rem;
   overflow-y: auto;
@@ -456,15 +445,16 @@
 }
 
 .modal-links {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 3;
   display: flex;
+  gap: 0.75rem;
   padding: 1.5rem 2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .modal-link {
-  width: 100%;
+  flex: 1;
   padding: 1rem 2rem;
   text-align: center;
   text-decoration: none;
@@ -493,6 +483,12 @@
 
 .modal-link:hover::before {
   left: 100%;
+}
+
+.modal-link.demo {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
 }
 
 .modal-link.code {
@@ -552,7 +548,9 @@
   }
 
   .projects-web {
-    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     height: auto;
   }
 
@@ -561,32 +559,24 @@
   }
 
   .project-node {
-    position: relative !important;
+    position: static;
     width: 100%;
     max-width: 400px;
-    margin: 0 auto 2rem;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
+    margin: 0 0 1.5rem;
+    top: auto;
+    left: auto;
+    right: auto;
   }
 
   .modal-content {
     width: 95vw;
-    height: 80vh;
+    height: auto;
+    max-height: 80vh;
     grid-template-columns: 1fr;
-    grid-template-rows: 45% auto 1fr auto;
-  }
-
-  .modal-image {
-    grid-column: 1;
-    grid-row: 1;
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    grid-template-rows: auto 1fr auto;
   }
 
   .modal-header {
-    grid-column: 1;
-    grid-row: 2;
     padding: 1.5rem;
   }
 
@@ -595,14 +585,10 @@
   }
 
   .modal-info {
-    grid-column: 1;
-    grid-row: 3;
     padding: 1.5rem;
   }
 
   .modal-links {
-    grid-column: 1;
-    grid-row: 4;
     padding: 1.5rem;
   }
 }
@@ -628,17 +614,14 @@
     font-size: 1.1rem;
   }
 
-  .modal-image {
-    height: 220px;
-  }
-
   .modal-number {
     font-size: 2.5rem;
   }
 
   .modal-content {
     width: 100vw;
-    height: 90vh;
+    height: auto;
+    max-height: 90vh;
     border-radius: 0;
   }
 

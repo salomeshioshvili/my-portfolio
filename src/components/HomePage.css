@@ -195,6 +195,10 @@
   box-shadow: 0 10px 30px rgba(0, 119, 181, 0.3);
 }
 
+.social-link:nth-child(3):hover {
+  box-shadow: 0 10px 30px rgba(255, 0, 110, 0.3);
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .hero-section {

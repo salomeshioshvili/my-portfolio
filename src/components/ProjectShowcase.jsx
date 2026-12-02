@@ -1,103 +1,138 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './ProjectShowcase.css';
+
+function hasUrl(url) {
+  return Boolean(url) && url !== '#';
+}
 
 const ProjectShowcase = () => {
   const [selectedProject, setSelectedProject] = useState(null);
 
+  const positions = [
+    { top: '10%', left: '5%' },
+    { top: '35%', left: '30%' },
+    { top: '15%', left: '65%' },
+    { top: '60%', left: '70%' },
+    { top: '65%', left: '10%' },
+    { top: '90%', right: '5%' },
+    { top: '85%', left: '40%' },
+  ];
+
   const projects = [
     {
       id: 1,
-      number: "01",
-      title: "School Finder",
-      category: "MOBILE / FULL-STACK",
-      subtitle: "Flutter & Dart",
-      description: "A cross-platform mobile application built with Flutter and Dart that helps users search and explore schools based on different criteria. Focused on clean navigation, structured data handling, and intuitive user flows.",
-      tech: ["Flutter", "Dart"],
-      image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&h=400&fit=crop",
-      demoUrl: "#",
-      codeUrl: "#",
-      position: { top: "10%", left: "5%" }
+      number: '01',
+      title: 'Connect 4 with AI',
+      category: 'GAME / C',
+      subtitle: 'Minimax AI, four difficulty levels',
+      description:
+        'Connect 4 in C with SDL for graphics and POSIX threads. Four AI difficulty levels, up to a Minimax Expert mode. Split into 7 modules and built with CMake.',
+      tech: ['C', 'SDL', 'POSIX threads', 'CMake'],
+      codeUrl: 'https://github.com/salomeshioshvili/connect-four',
+      demoUrl: '',
+      position: positions[0],
     },
     {
       id: 2,
-      number: "02",
-      title: "Scrabble Game",
-      category: "GAME / PYTHON",
-      subtitle: "Game Logic & Scoring",
-      description: "A Scrabble-style word game built in Python, focusing on game rules, scoring logic, and structured handling of word validation and game state.",
-      tech: ["Python"],
-      image: "https://images.unsplash.com/photo-1606513540975-7e5f94e3d8d6?w=600&h=400&fit=crop",
-      demoUrl: "#",
-      codeUrl: "#",
-      position: { top: "35%", left: "30%" }
+      number: '02',
+      title: 'SmartBells',
+      category: 'AI / WEB',
+      subtitle: 'AI fitness platform',
+      // TODO: FILL IN what I built for SmartBells (append to description)
+      description: 'AI fitness platform. Won the Lovable Hackathon.',
+      // TODO: FILL IN SmartBells tech stack, e.g. ["React", "TypeScript", "Vite"]
+      tech: ['React', 'TypeScript', 'Vite'],
+      codeUrl: 'https://github.com/salomeshioshvili/SmartBells',
+      // TODO: add SmartBells demoUrl if you have a live link
+      demoUrl: '',
+      position: positions[1],
     },
     {
       id: 3,
-      number: "03",
-      title: "Connect Four",
-      category: "GAME / LOGIC",
-      subtitle: "Game Logic in C++",
-      description: "A C++ implementation of the classic Connect Four game, focusing on game state management, win condition logic, and structured program design.",
-      tech: ["C++"],
-      image: "https://images.unsplash.com/photo-1606513540975-7e5f94e3d8d6?w=600&h=400&fit=crop",
-      demoUrl: "#",
-      codeUrl: "#",
-      position: { top: "15%", left: "65%" }
+      number: '03',
+      title: 'Ghosts of Wikipedia',
+      category: 'DATA',
+      subtitle: 'What Wikipedia forgot, brought back',
+      description:
+        'Brings back the sentences Wikipedia deleted, shows how each one was removed, and flags removals that look coordinated. Built at Junction 2026 for MariaDB\'s Wikipedia Through Time challenge, on 862,076 versions of 19,742 Finnish history articles. I built the data pipeline and the React frontend, including a time slider that shows an article as it stood on any day from 2003 to 2026.',
+      tech: ['React', 'Vite', 'Python', 'FastAPI', 'MariaDB'],
+      codeUrl: 'https://github.com/salomeshioshvili/ghosts_of_wikipedia',
+      demoUrl: '',
+      position: positions[2],
     },
     {
       id: 4,
-      number: "04",
-      title: "Postcard Studio",
-      category: "FRONTEND",
-      subtitle: "Interactive Web App",
-      description: "A creative web application for designing and customizing postcards, with a focus on layout, interaction, and user experience.",
-      tech: ["JavaScript", "HTML", "CSS"],
-      image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&h=400&fit=crop",
-      demoUrl: "#",
-      codeUrl: "#",
-      position: { top: "60%", left: "70%" }
+      number: '04',
+      title: 'Siesta',
+      category: 'AI / EDGE / DEFENSE TECH',
+      subtitle: 'Listen first, then look',
+      description:
+        'Low power drone detection node built at the European Defense Tech Hackathon Paris with a team of 4. A small audio model listens all the time and wakes the camera only when it hears rotors; a detector and tracker then follow drones as small as 7 pixels wide. I worked on the tracking. On validation our tracker scored MOTA +0.247 against the kit baseline\'s minus 0.013, with 3 ID switches.',
+      tech: ['Python', 'RF DETR', 'PyTorch', 'ONNX'],
+      codeUrl: 'https://github.com/TheAleZap/EU_DEFENSE_HACKATON',
+      demoUrl: '',
+      position: positions[3],
     },
     {
       id: 5,
-      number: "05",
-      title: "Python Projects",
-      category: "BACKEND / PYTHON",
-      subtitle: "Small Tools & Experiments",
-      description: "A collection of Python projects and exercises exploring backend logic, data handling, and problem-solving through small, focused programs.",
-      tech: ["Python"],
-      image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=400&fit=crop",
-      demoUrl: "#",
-      codeUrl: "#",
-      position: { top: "65%", left: "10%" }
+      number: '05',
+      title: 'HackJournal',
+      category: 'CLOUD',
+      subtitle: 'Split, ship and operate',
+      description:
+        'Hackathon journal app. A Flask monolith split into a log service and an insights service, each with its own SQL Server database, plus a static UI. Deployed with GitHub Actions and GHCR to Azure Container Apps.',
+      tech: ['Python', 'Flask', 'SQL Server', 'GitHub Actions', 'Azure'],
+      codeUrl: 'https://github.com/salomeshioshvili/HackJournal',
+      demoUrl: 'https://sshioshvilieu2024ui.z28.web.core.windows.net',
+      position: positions[4],
     },
     {
       id: 6,
-      number: "06",
-      title: "Unity Game Project",
-      category: "GAME DEVELOPMENT",
-      subtitle: "Gameplay & Interaction",
-      description: "A game developed in Unity exploring gameplay mechanics, player interaction, and state management, with a focus on building engaging interactive systems.",
-      tech: ["Unity", "C#"],
-      image: "https://images.unsplash.com/photo-1556438064-2d7646166914?w=600&h=400&fit=crop",
-      demoUrl: "#",
-      codeUrl: "#",
-      position: { top: "90%", right: "5%" }
+      number: '06',
+      title: 'Billy',
+      category: 'SaaS',
+      subtitle: 'Invoicing platform',
+      description:
+        'Live invoicing platform I built during my internship at Artspace. PHP, Laravel and MySQL, with multi currency support, recurring billing, VAT calculation and analytics. Unfortunately I can\'t share the code because of company rules.',
+      tech: ['PHP', 'Laravel', 'MySQL'],
+      // Private: company rules, cannot share links
+      codeUrl: '',
+      demoUrl: '',
+      position: positions[5],
     },
     {
       id: 7,
-      number: "07",
-      title: "C# Projects",
-      category: "DESKTOP / BACKEND",
-      subtitle: "Object-Oriented Programming",
-      description: "A collection of C# projects focused on object-oriented programming concepts, application structure, and working with structured logic in a strongly typed language.",
-      tech: ["C#"],
-      image: "https://images.unsplash.com/photo-1581091215367-59ab6b1c3c5f?w=600&h=400&fit=crop",
-      demoUrl: "#",
-      codeUrl: "#",
-      position: { top: "85%", left: "40%" }
+      number: '07',
+      title: 'Costuras de Paqui',
+      category: 'WEB / TEAM PROJECT',
+      subtitle: 'Order management system',
+      description:
+        'Order management system built with a team of 4. Django and PostgreSQL, 39 entity database, 6 workflows on one workflow engine, separate admin/staff/customer portals, Stripe Checkout. I designed the database and domain model.',
+      tech: ['Python', 'Django', 'PostgreSQL', 'Stripe'],
+      codeUrl: 'https://github.com/salomeshioshvili/costuras-de-paqui',
+      // TODO: add Costuras de Paqui demoUrl if you have a live link
+      demoUrl: '',
+      position: positions[6],
+    },
+  ];
+
+  // Close modal when Escape is pressed
+  useEffect(() => {
+    if (!selectedProject) {
+      return;
     }
 
-  ];
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setSelectedProject(null);
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedProject]);
 
   return (
     <section id="projects" className="project-showcase">
@@ -114,56 +149,181 @@ const ProjectShowcase = () => {
             Featured <span className="gradient-text">Projects</span>
           </h2>
           <p className="projects-subtitle">
-            A collection of projects that showcase my passion for creating
-            exceptional digital experiences with modern technologies.
+            A few of the more recent ones: games, web apps, AI, SaaS, and some
+            hackathon builds.
           </p>
         </div>
 
         <div className="projects-web">
-          <svg className="connection-web" width="100%" height="100%" preserveAspectRatio="none">
+          <svg
+            className="connection-web"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="none"
+          >
             <defs>
-              <linearGradient id="line-gradient-1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <linearGradient
+                id="line-gradient-1"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="0%"
+              >
                 <stop offset="0%" stopColor="#8338ec" />
                 <stop offset="100%" stopColor="#ff006e" />
               </linearGradient>
-              <linearGradient id="line-gradient-2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient
+                id="line-gradient-2"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor="#ff006e" />
                 <stop offset="100%" stopColor="#3a86ff" />
               </linearGradient>
-              <linearGradient id="line-gradient-3" x1="0%" y1="100%" x2="100%" y2="0%">
+              <linearGradient
+                id="line-gradient-3"
+                x1="0%"
+                y1="100%"
+                x2="100%"
+                y2="0%"
+              >
                 <stop offset="0%" stopColor="#3a86ff" />
                 <stop offset="100%" stopColor="#8338ec" />
               </linearGradient>
             </defs>
 
-            {/* Main central web of connections */}
-            <line x1="10%" y1="15%" x2="50%" y2="50%" stroke="url(#line-gradient-1)" strokeWidth="1" opacity="0.4" />
-            <line x1="35%" y1="40%" x2="50%" y2="50%" stroke="url(#line-gradient-1)" strokeWidth="1" opacity="0.4" />
-            <line x1="70%" y1="20%" x2="50%" y2="50%" stroke="url(#line-gradient-2)" strokeWidth="1" opacity="0.4" />
-            <line x1="75%" y1="65%" x2="50%" y2="50%" stroke="url(#line-gradient-2)" strokeWidth="1" opacity="0.4" />
-            <line x1="15%" y1="70%" x2="50%" y2="50%" stroke="url(#line-gradient-3)" strokeWidth="1" opacity="0.4" />
-            <line x1="85%" y1="92%" x2="50%" y2="50%" stroke="url(#line-gradient-3)" strokeWidth="1" opacity="0.4" />
+            <line
+              x1="10%"
+              y1="15%"
+              x2="50%"
+              y2="50%"
+              stroke="url(#line-gradient-1)"
+              strokeWidth="1"
+              opacity="0.4"
+            />
+            <line
+              x1="35%"
+              y1="40%"
+              x2="50%"
+              y2="50%"
+              stroke="url(#line-gradient-1)"
+              strokeWidth="1"
+              opacity="0.4"
+            />
+            <line
+              x1="70%"
+              y1="20%"
+              x2="50%"
+              y2="50%"
+              stroke="url(#line-gradient-2)"
+              strokeWidth="1"
+              opacity="0.4"
+            />
+            <line
+              x1="75%"
+              y1="65%"
+              x2="50%"
+              y2="50%"
+              stroke="url(#line-gradient-2)"
+              strokeWidth="1"
+              opacity="0.4"
+            />
+            <line
+              x1="15%"
+              y1="70%"
+              x2="50%"
+              y2="50%"
+              stroke="url(#line-gradient-3)"
+              strokeWidth="1"
+              opacity="0.4"
+            />
+            <line
+              x1="85%"
+              y1="92%"
+              x2="50%"
+              y2="50%"
+              stroke="url(#line-gradient-3)"
+              strokeWidth="1"
+              opacity="0.4"
+            />
 
-            {/* Secondary connections between nodes */}
-            <line x1="10%" y1="15%" x2="35%" y2="40%" stroke="url(#line-gradient-1)" strokeWidth="0.5" opacity="0.3" />
-            <line x1="35%" y1="40%" x2="70%" y2="20%" stroke="url(#line-gradient-2)" strokeWidth="0.5" opacity="0.3" />
-            <line x1="70%" y1="20%" x2="75%" y2="65%" stroke="url(#line-gradient-2)" strokeWidth="0.5" opacity="0.3" />
-            <line x1="15%" y1="70%" x2="75%" y2="65%" stroke="url(#line-gradient-3)" strokeWidth="0.5" opacity="0.3" />
-            <line x1="15%" y1="70%" x2="85%" y2="92%" stroke="url(#line-gradient-3)" strokeWidth="0.5" opacity="0.3" />
-            <line x1="49%" y1="85%" x2="70%" y2="70%" stroke="url(#line-gradient-3)" strokeWidth="0.6" opacity="0.35" />
-            <line x1="49%" y1="85%" x2="50%" y2="50%" stroke="url(#line-gradient-3)" strokeWidth="0.8" opacity="0.45" />
+            <line
+              x1="10%"
+              y1="15%"
+              x2="35%"
+              y2="40%"
+              stroke="url(#line-gradient-1)"
+              strokeWidth="0.5"
+              opacity="0.3"
+            />
+            <line
+              x1="35%"
+              y1="40%"
+              x2="70%"
+              y2="20%"
+              stroke="url(#line-gradient-2)"
+              strokeWidth="0.5"
+              opacity="0.3"
+            />
+            <line
+              x1="70%"
+              y1="20%"
+              x2="75%"
+              y2="65%"
+              stroke="url(#line-gradient-2)"
+              strokeWidth="0.5"
+              opacity="0.3"
+            />
+            <line
+              x1="15%"
+              y1="70%"
+              x2="75%"
+              y2="65%"
+              stroke="url(#line-gradient-3)"
+              strokeWidth="0.5"
+              opacity="0.3"
+            />
+            <line
+              x1="15%"
+              y1="70%"
+              x2="85%"
+              y2="92%"
+              stroke="url(#line-gradient-3)"
+              strokeWidth="0.5"
+              opacity="0.3"
+            />
+            <line
+              x1="49%"
+              y1="85%"
+              x2="70%"
+              y2="70%"
+              stroke="url(#line-gradient-3)"
+              strokeWidth="0.6"
+              opacity="0.35"
+            />
+            <line
+              x1="49%"
+              y1="85%"
+              x2="50%"
+              y2="50%"
+              stroke="url(#line-gradient-3)"
+              strokeWidth="0.8"
+              opacity="0.45"
+            />
 
-            {/* Central point indicator */}
             <circle cx="50%" cy="50%" r="3" fill="#ff006e" opacity="0.6" />
           </svg>
 
           {projects.map((project, index) => (
-            <div
+            <button
               key={project.id}
+              type="button"
               className="project-node"
               style={{
                 ...project.position,
-                animationDelay: `${index * 0.15}s`
+                animationDelay: `${index * 0.15}s`,
               }}
               onClick={() => setSelectedProject(project)}
             >
@@ -176,45 +336,84 @@ const ProjectShowcase = () => {
                   <p className="node-subtitle">{project.subtitle}</p>
                 </div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div>
 
       {selectedProject && (
-        <div className="project-modal" onClick={() => setSelectedProject(null)}>
-          <div className="modal-content" onClick={e => e.stopPropagation()}>
+        <div
+          className="project-modal"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className="modal-content"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
+              type="button"
               className="modal-close"
               onClick={() => setSelectedProject(null)}
+              aria-label="Close project details"
             >
               ×
             </button>
-            <div className="modal-image">
-              <img src={selectedProject.image} alt={selectedProject.title} />
-            </div>
+
             <div className="modal-header">
               <span className="modal-number">{selectedProject.number}</span>
               <span className="modal-category">{selectedProject.category}</span>
             </div>
+
             <div className="modal-info">
               <h3 className="modal-title">{selectedProject.title}</h3>
               <p className="modal-subtitle">{selectedProject.subtitle}</p>
               <p className="modal-description">{selectedProject.description}</p>
-              <div className="modal-tech">
-                {selectedProject.tech.map((tech, index) => (
-                  <span key={index} className="tech-tag">{tech}</span>
-                ))}
+              {selectedProject.tech.length > 0 && (
+                <div className="modal-tech">
+                  {selectedProject.tech.map((tech, index) => (
+                    <span key={index} className="tech-tag">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {(hasUrl(selectedProject.demoUrl) ||
+              hasUrl(selectedProject.codeUrl)) && (
+              <div className="modal-links">
+                {hasUrl(selectedProject.demoUrl) && (
+                  <a
+                    href={selectedProject.demoUrl}
+                    className="modal-link demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live demo
+                  </a>
+                )}
+                {hasUrl(selectedProject.codeUrl) && (
+                  <a
+                    href={selectedProject.codeUrl}
+                    className="modal-link code"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+                    </svg>
+                    View code
+                  </a>
+                )}
               </div>
-            </div>
-            <div className="modal-links">
-              <a href={selectedProject.codeUrl} className="modal-link code">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
-                </svg>
-                View Code
-              </a>
-            </div>
+            )}
           </div>
         </div>
       )}
