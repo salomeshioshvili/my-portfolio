@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import geniusAlbum from '../assets/genius-album.png';
 import './BlogSection.css';
 
 // IconBox: handles touch/mouse press and prevents card navigation when interacting with icons
@@ -65,7 +66,7 @@ const BlogSection = () => {
       title: "My Daily Routine & Lifestyle",
       slug: "my-lifestyle",
       subtitle: "Late mornings, endless scrolling, night coding, and fantasy novels",
-      image: "https://t2.genius.com/unsafe/516x516/https%3A%2F%2Fimages.genius.com%2F9f2993e6261114e21a0a685bd2ede191.1000x1000x1.png",
+      image: geniusAlbum,
       hasSpotifyIcon: true,
       link: "/blog/my-lifestyle"
     }

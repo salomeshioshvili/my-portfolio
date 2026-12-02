@@ -1,13 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { goToHomeSection } from '../utils/sectionNav';
 import './BlogPost.css';
 
 const BlogPost = () => {
   const { slug } = useParams();
-  const navigate = useNavigate();
-  const location = useLocation();
   const [activeSection, setActiveSection] = useState('');
   const [headings, setHeadings] = useState([]);
+
+  // Blog cards live near the bottom of the home page. Without this, React Router
+  // keeps that scroll offset and the post opens mid-way / near the end.
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
 
   const blogPosts = {
     'favorite-development-tools': {
@@ -156,8 +161,13 @@ const BlogPost = () => {
     }
   }, [post]);
 
-  // Track active section on scroll
+  // Track active section on scroll (default to the first heading at the top)
   useEffect(() => {
+    if (headings.length === 0) {
+      setActiveSection('');
+      return;
+    }
+
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 200;
 
@@ -172,46 +182,25 @@ const BlogPost = () => {
         return null;
       }).filter(Boolean);
 
-      for (let i = sections.length - 1; i >= 0; i--) {
+      if (sections.length === 0) {
+        return;
+      }
+
+      let current = sections[0].id;
+      for (let i = 0; i < sections.length; i++) {
         if (scrollPosition >= sections[i].offsetTop) {
-          setActiveSection(sections[i].id);
+          current = sections[i].id;
+        } else {
           break;
         }
       }
+      setActiveSection(current);
     };
 
     window.addEventListener('scroll', handleScroll);
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, [headings]);
-
-  useEffect(() => {
-    // Handle clicks / hash changes from the Navbar (e.g. "#about", "#projects") while on a blog page.
-    const onHashChange = () => {
-      const hash = window.location.hash; // includes the leading '#'
-      if (hash && window.location.pathname !== '/') {
-        // Navigate to home, then scroll to the element with the hash.
-        navigate('/', { replace: false });
-        // Give React time to mount the home DOM, then scroll and update the URL to include the hash.
-        setTimeout(() => {
-          const el = document.querySelector(hash);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-          // Update browser URL to include hash on the home path
-          window.history.replaceState(null, '', '/' + hash);
-        }, 120);
-      }
-    };
-
-    // If the page loads with a hash while on a blog page, perform the same redirect/scroll.
-    if (location.hash && location.pathname !== '/') {
-      onHashChange();
-    }
-
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, [navigate, location]);
 
   if (!post) {
     return (
@@ -220,7 +209,7 @@ const BlogPost = () => {
           <div className="not-found">
             <h1>Blog Post Not Found</h1>
             <p>The blog post you're looking for doesn't exist.</p>
-            <button onClick={() => navigate('/')}>
+            <button type="button" onClick={() => goToHomeSection('blog')}>
               Go Back Home
             </button>
           </div>
@@ -258,7 +247,11 @@ const BlogPost = () => {
               className="post-content"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
-            <button onClick={() => navigate('/')} className="back-to-home">
+            <button
+              type="button"
+              onClick={() => goToHomeSection('blog')}
+              className="back-to-home"
+            >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M19 12H5M12 19l-7-7 7-7" />
               </svg>
